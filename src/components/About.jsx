@@ -1,13 +1,22 @@
-const stack = ['JavaScript', 'TypeScript', 'React', 'Go', 'Node.js', 'PostgreSQL', 'Docker', 'Git']
+const stack = [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Go",
+  "Node.js",
+  "PostgreSQL",
+  "Docker",
+  "Git",
+];
 
 export default function About() {
   return (
     <section id="about" className="about">
       <p className="section-eyebrow">./about</p>
       <p className="about__text">
-        แก้ไขย่อหน้านี้ให้เป็นเรื่องราวของคุณ — เรียนอะไรมา ถนัดด้านไหน
-        สนใจแก้ปัญหาแบบไหนเป็นพิเศษ เขียนสั้นๆ ให้คนอ่านรู้จักคุณใน 3-4 บรรทัดก็พอ
-        ไม่ต้องยาวมาก คนดู portfolio ส่วนใหญ่ดูโปรเจกต์มากกว่าอ่านประวัติ
+        Software Engineer จบวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์ ถนัดงาน
+        full-stack ตั้งแต่ frontend ถึง backend
+        ชอบเขียนโค้ดที่คนอื่นอ่านแล้วเข้าใจง่าย ไม่ใช่แค่รันได้
       </p>
 
       <div className="stack">
@@ -21,5 +30,5 @@ export default function About() {
         </ul>
       </div>
     </section>
-  )
+  );
 }
