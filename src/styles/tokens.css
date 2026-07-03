@@ -1,0 +1,60 @@
+:root {
+  /* Palette — "terminal & paper" */
+  --bg: #eff2ed;
+  --surface: #ffffff;
+  --ink: #16211c;
+  --ink-soft: rgba(22, 33, 28, 0.64);
+  --ink-faint: rgba(22, 33, 28, 0.4);
+  --amber: #d98d24;
+  --teal: #2f6f62;
+  --line: rgba(22, 33, 28, 0.13);
+
+  /* the commit-log signature block gets its own dark palette */
+  --code-bg: #101713;
+  --code-text: #eaf0ea;
+  --code-text-soft: rgba(234, 240, 234, 0.55);
+  --code-line: rgba(234, 240, 234, 0.12);
+
+  --font-display: 'Bai Jamjuree', 'Noto Sans Thai', sans-serif;
+  --font-body: 'Sarabun', 'Noto Sans Thai', sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --container: 880px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
