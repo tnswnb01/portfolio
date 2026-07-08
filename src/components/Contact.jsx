@@ -1,11 +1,11 @@
 export default function Contact() {
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="contact reveal">
       <p className="section-eyebrow">./contact</p>
       <div className="contact__terminal">
         <p>
           <span className="contact__prompt">$</span> contact --email{' '}
-          <a href="mailto:your-email@example.com">tanongsak.work01@gmail.com.com</a>
+          <a href="mailto:tanongsak.work01@gmail.com">tanongsak.work01@gmail.com</a>
         </p>
         <p>
           <span className="contact__prompt">$</span> contact --github{' '}
@@ -20,7 +20,7 @@ export default function Contact() {
             target="_blank"
             rel="noreferrer"
           >
-            linkedin.com/in/your-username/tanongsak-wannabut
+            linkedin.com/in/tanongsak-wannabut
           </a>
         </p>
       </div>

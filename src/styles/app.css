@@ -4,6 +4,23 @@
   padding: 0 24px;
 }
 
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  background: transparent;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  transition: width 0.1s linear;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -16,6 +33,13 @@
   background: rgba(239, 242, 237, 0.88);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, padding 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  padding: 12px 24px;
+  border-bottom-color: transparent;
+  box-shadow: var(--shadow-md);
 }
 
 .site-header__logo {
@@ -24,6 +48,11 @@
   font-weight: 500;
   text-decoration: none;
   color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.site-header__logo:hover {
+  color: var(--amber);
 }
 
 .site-header__nav {
@@ -32,15 +61,35 @@
 }
 
 .site-header__nav a {
+  position: relative;
   font-family: var(--font-mono);
   font-size: 13px;
   text-decoration: none;
   color: var(--ink-soft);
+  padding-bottom: 3px;
   transition: color 0.15s ease;
+}
+
+.site-header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s var(--ease-out);
 }
 
 .site-header__nav a:hover {
   color: var(--amber);
+}
+
+.site-header__nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* ---------- Hero ---------- */
@@ -95,8 +144,29 @@
   gap: 14px;
 }
 
+/* hero entrance: each line fades/slides in with a stagger */
+.hero--enter {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: heroEnter 0.7s var(--ease-out) forwards;
+}
+
+.hero--enter-1 { animation-delay: 0s; }
+.hero--enter-2 { animation-delay: 0.08s; }
+.hero--enter-3 { animation-delay: 0.18s; }
+.hero--enter-4 { animation-delay: 0.28s; }
+
+@keyframes heroEnter {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .btn {
+  position: relative;
   display: inline-block;
+  overflow: hidden;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 14px;
@@ -104,7 +174,23 @@
   border-radius: var(--radius-sm);
   text-decoration: none;
   border: 1px solid transparent;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.2s var(--ease-out), background 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s var(--ease-out);
+}
+
+.btn:hover::before {
+  left: 130%;
 }
 
 .btn--primary {
@@ -113,7 +199,12 @@
 }
 
 .btn--primary:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
 }
 
 .btn--ghost {
@@ -123,6 +214,12 @@
 
 .btn--ghost:hover {
   border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost:active {
+  transform: translateY(0);
 }
 
 /* ---------- Shared section styles ---------- */
@@ -136,6 +233,18 @@ section {
   font-size: 13px;
   color: var(--ink-faint);
   margin: 0 0 20px;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- About ---------- */
@@ -171,6 +280,25 @@ section {
   border-radius: 999px;
   padding: 5px 12px;
   color: var(--ink-soft);
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease, opacity 0.5s var(--ease-out), translate 0.5s var(--ease-out);
+}
+
+.stack__pill:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.about.reveal .stack__pill {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+.about.reveal.is-visible .stack__pill {
+  opacity: 1;
+  translate: 0 0;
 }
 
 /* ---------- Projects: commit log signature ---------- */
@@ -184,7 +312,62 @@ section {
 .commit-log {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
+}
+
+/* git-graph: a connecting line + dot per commit, like `git log --graph` */
+.commit-row {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 14px;
+  transition-delay: 0s;
+}
+
+.commit-log .commit-row:nth-child(1) { transition-delay: 0s; }
+.commit-log .commit-row:nth-child(2) { transition-delay: 0.08s; }
+.commit-log .commit-row:nth-child(3) { transition-delay: 0.16s; }
+.commit-log .commit-row:nth-child(4) { transition-delay: 0.24s; }
+.commit-log .commit-row:nth-child(5) { transition-delay: 0.32s; }
+.commit-log .commit-row:nth-child(n+6) { transition-delay: 0.4s; }
+
+.commit-row__graph {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.commit-row__graph::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -28px;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(var(--teal), var(--amber));
+  opacity: 0.3;
+  transform: translateX(-50%);
+}
+
+.commit-row:last-child .commit-row__graph::before {
+  bottom: auto;
+  height: 28px;
+}
+
+.commit-row__dot {
+  position: relative;
+  z-index: 1;
+  margin-top: 27px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--amber);
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+}
+
+.commit-row:hover .commit-row__dot {
+  border-color: var(--teal);
+  transform: scale(1.2);
 }
 
 .commit {
@@ -193,6 +376,15 @@ section {
   border-radius: var(--radius-md);
   padding: 24px 26px;
   font-family: var(--font-mono);
+  min-width: 0;
+  border: 1px solid transparent;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.commit-row:hover .commit {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(217, 141, 36, 0.4);
 }
 
 .commit__meta {
@@ -241,6 +433,12 @@ section {
   background: rgba(47, 111, 98, 0.16);
   border-radius: 4px;
   padding: 3px 9px;
+  transition: background 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.commit-row:hover .commit__stat-item {
+  background: rgba(217, 141, 36, 0.18);
+  color: var(--amber);
 }
 
 .commit__links {
@@ -254,10 +452,13 @@ section {
   font-size: 13px;
   color: var(--code-text);
   text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+  display: inline-block;
 }
 
 .commit__links a:hover {
   color: var(--amber);
+  transform: translateX(3px);
 }
 
 /* ---------- Contact ---------- */
@@ -275,9 +476,11 @@ section {
 .contact__terminal a {
   color: var(--amber);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .contact__terminal a:hover {
+  color: var(--teal);
   text-decoration: underline;
 }
 
@@ -310,5 +513,16 @@ section {
   .commit__meta {
     flex-direction: column;
     gap: 4px;
+  }
+
+  .commit-row {
+    grid-template-columns: 12px 1fr;
+    gap: 10px;
+  }
+
+  .commit-row__dot {
+    margin-top: 22px;
+    width: 8px;
+    height: 8px;
   }
 }

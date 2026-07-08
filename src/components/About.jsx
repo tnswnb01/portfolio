@@ -11,7 +11,7 @@ const stack = [
 
 export default function About() {
   return (
-    <section id="about" className="about">
+    <section id="about" className="about reveal">
       <p className="section-eyebrow">./about</p>
       <p className="about__text">
         Software Engineer จบวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์ ถนัดงาน
@@ -22,8 +22,12 @@ export default function About() {
       <div className="stack">
         <p className="stack__label">dependencies</p>
         <ul className="stack__list">
-          {stack.map((item) => (
-            <li key={item} className="stack__pill">
+          {stack.map((item, i) => (
+            <li
+              key={item}
+              className="stack__pill"
+              style={{ transitionDelay: `${i * 40}ms` }}
+            >
               {item}
             </li>
           ))}

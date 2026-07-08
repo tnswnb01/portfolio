@@ -5,6 +5,16 @@
 
 export const projects = [
   {
+    hash: 'a4d9f21',
+    date: '2026-07-08',
+    message: 'DormMarket — ตลาดซื้อขายของมือสองสำหรับนักศึกษาในหอพัก',
+    description:
+      'แพลตฟอร์มซื้อขายของมือสองระหว่างนักศึกษาในหอพัก/มหาวิทยาลัยเดียวกัน มีระบบแชทเรียลไทม์ผ่าน WebSocket, trust score จากรีวิวจริง, ระบบล็อกอินแบบ JWT + Google OAuth และค้นหาสินค้าด้วยรูปภาพผ่าน CLIP embeddings',
+    tech: ['Go', 'React', 'Tailwind CSS', 'PostgreSQL', 'FastAPI + CLIP'],
+    github: 'https://github.com/tnswnb01/dorm-market',
+    demo: null,
+  },
+  {
     hash: '8f3a1c2',
     date: '2026-07-03',
     message: 'เพิ่มระบบบันทึกการเดินทางทั่วไทย พร้อมแผนที่แบบปักหมุด',
