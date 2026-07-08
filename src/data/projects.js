@@ -24,14 +24,4 @@ export const projects = [
     github: 'https://github.com/tnswnb01/thai-travel-journal',
     demo: null,
   },
-  {
-    hash: '2b7e901',
-    date: '2026-05-12',
-    message: 'ตัวอย่างโปรเจกต์ที่สอง — แก้ไข/ลบรายการนี้แล้วใส่ของจริง',
-    description:
-      'อธิบายสั้นๆ ว่าโปรเจกต์นี้ทำอะไร แก้ปัญหาอะไร และทำไมถึงน่าสนใจ เขียนให้คนอ่านเข้าใจได้ใน 2-3 บรรทัด',
-    tech: ['Next.js', 'PostgreSQL', 'Docker'],
-    github: 'https://github.com/your-username/project-two',
-    demo: 'https://your-demo-link.vercel.app',
-  },
 ]
